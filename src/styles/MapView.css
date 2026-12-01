@@ -1,0 +1,13 @@
+.map-view {
+    flex: 1;
+    min-width: 0;
+    background-color: gainsboro;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.map-view p {
+    color: gray;
+    font-size: 16px;
+}

@@ -1,20 +1,37 @@
 :root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: darkslategray;
+    background: whitesmoke;
+    --surface: white;
+    --border: lightgray;
+    --accent: lavender;
+    --accent-dark: darkslateblue;
+}
 
+* {
+    box-sizing: border-box;
 }
 
 body {
-
+    margin: 0;
 }
 
-html {
-
+button,
+input,
+select {
+    font: inherit;
 }
 
-.container {
-
+button {
+    cursor: pointer;
 }
 
-.wrapper {
-
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 2px;
 }
+
 

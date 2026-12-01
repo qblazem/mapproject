@@ -1,11 +1,20 @@
-import './App.css'
+import React from 'react';
+import Home from './pages/Home.jsx';
 
-function App() {
-  return (
-      <div>
+import { supabase } from './lib/supabase';
 
-      </div>
-  )
+async function testConnection() {
+    const { data, error } = await supabase
+        .from('saved_locations')
+        .select('*');
+
+    console.log(data, error);
 }
 
-export default App
+testConnection();
+
+
+export default function App() {
+
+    return <Home />;
+}

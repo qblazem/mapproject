@@ -1,0 +1,89 @@
+.dialog-overlay {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 10;
+    padding: 16px;
+}
+
+.gym-dialog {
+    width: min(100%, 400px);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    background: white;
+    border-radius: 7px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.gym-dialog h2 {
+    font-size: 19px;
+    margin: 0 0 20px;
+}
+
+.gym-dialog p {
+    font-size: 14px;
+}
+
+.dialog-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.dialog-field input,
+.dialog-field select {
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 9px;
+    width: 100%;
+    background: white;
+}
+
+.gym-dialog fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0 0 16px;
+}
+
+.gym-dialog legend {
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.gym-dialog fieldset label {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    margin: 3px 10px 3px 0;
+}
+
+.rating-options {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.dialog-actions {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.dialog-actions button {
+    border: 0;
+    padding: 9px 17px;
+    border-radius: 4px;
+    background: black;
+    color: white;
+}
+
+.dialog-actions button:last-child {
+    background: var(--accent);
+    color: var(--accent-dark);
+}
