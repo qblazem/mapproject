@@ -34,4 +34,36 @@ summary:focus-visible {
     outline-offset: 2px;
 }
 
+.toolbar {
+    display: flex;
+    gap: 6px;
+    background-color: #d7d7d7;
+    padding: 10px;
+}
+
+.toolbar button,
+.toolbar a {
+    background-color: #e5d9ee;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+}
+.main-container{
+    display:flex;
+    height: 90vh;
+}
+.sidebar{
+    width:50%;
+    background-color: #d7d7d7;
+    border-right: 2px solid white;
+}
+
+.map{
+    flex: 1;
+    background-color: #d7d7d7;
+}
+
+
 
