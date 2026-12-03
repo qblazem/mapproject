@@ -1,18 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <title>mapproject</title>
-    <link rel="stylesheet" href="index.css">
-</head>
-<body>
- <nav class="toolbar">
-    <button><a href="add.html">Add</a></button>
-    <button><a href="edit.html">Edit</a></button>
-    <button>Delete</button>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
-    <input type="search"
-           placeholder="Hinted search text">
-  </nav>
+    <title>Edit Gym</title>
+    <link rel="stylesheet" href="src/index.css">
+</head>
+
+<body class="form-page">
+
+    <!-- Page header -->
+    <header class="form-header">
+        <a href="index.html" class="back-arrow">←</a>
+        <h2>Edit Gym</h2>
+    </header>
+
+    <!-- Edit gym form -->
+    <main class="form-container">
+
+        <form class="gym-form">
+
+            <!-- Existing gym name -->
+            <label for="name">Name</label>
+
+            <input type="text"
+                   id="name"
+                   name="name"
+                   value="Place"
+                   required>
+
+            <!-- Existing gym address -->
+            <label for="address">Address</label>
+
+            <input type="text"
+                   id="address"
+                   name="address"
+                   value="Address"
+                   required>
+
+            <!-- Existing amenities -->
+            <label for="amenities">Amenities</label>
+
+            <textarea id="amenities"
+                      name="amenities">Weightlifting, Yoga</textarea>
+
+            <!-- Existing rating -->
+            <label>Rating</label>
+
+            <div class="stars">
+                <button type="button" class="star" data-value="1">★</button>
+                <button type="button" class="star" data-value="2">★</button>
+                <button type="button" class="star" data-value="3">☆</button>
+                <button type="button" class="star" data-value="4">☆</button>
+                <button type="button" class="star" data-value="5">☆</button>
+            </div>
+
+            <!-- Form buttons -->
+            <div class="form-buttons">
+
+                <button type="button" class="save-btn">
+                    Save Changes
+                </button>
+
+                <a href="index.html" class="cancel-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </main>
+
+    <script type="module" src="/src/rating.js"></script>
+
 </body>
+
 </html>

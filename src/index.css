@@ -291,3 +291,182 @@ summary:focus-visible {
         padding: 5px 10px;
     }
 }
+
+/* =================================
+   ADD AND EDIT PAGES
+   ================================= */
+
+/* Page background */
+
+.form-page {
+    background-color: #d7d7d7;
+    min-height: 100vh;
+}
+
+
+/* Page header */
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 2px solid white;
+}
+
+.form-header h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.form-header .back-arrow {
+    margin-right: 0;
+    text-decoration: none;
+}
+
+
+/* Form container */
+
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+
+/* Gym form layout */
+
+.gym-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* Form labels */
+
+.gym-form label {
+    font-size: 16px;
+    color: #333;
+}
+
+
+/* Input fields */
+
+.gym-form input,
+.gym-form textarea {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #bcbcbc;
+    border-radius: 6px;
+    padding: 12px;
+    font: inherit;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+
+/* Amenities text area */
+
+.gym-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* Input focus effect */
+
+.gym-form input:focus,
+.gym-form textarea:focus {
+    outline: 2px solid darkslateblue;
+}
+
+
+/* Rating stars */
+
+.gym-form .stars {
+    display: flex;
+    gap: 5px;
+}
+
+.gym-form .star {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: black;
+    padding: 0;
+    cursor: pointer;
+}
+
+.gym-form .star:hover {
+    transform: scale(1.2);
+}
+
+
+/* Form buttons container */
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+/* Save and Add Gym buttons */
+
+.save-btn {
+    flex: 1;
+    background-color: #dfcce8;
+    border: 1px solid #c8b6d5;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: #cbb5df;
+}
+
+.save-btn:active {
+    background-color: #bba1d2;
+}
+
+
+/* Cancel button */
+
+.cancel-btn {
+    flex: 1;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.cancel-btn:hover {
+    background-color: #eee8ef;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .form-container {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .form-buttons {
+        gap: 10px;
+    }
+
+    .gym-form .star {
+        font-size: 28px;
+    }
+}
