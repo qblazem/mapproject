@@ -1,7 +1,10 @@
+/* General website styling */
+
 :root {
     font-family: Arial, Helvetica, sans-serif;
     color: darkslategray;
     background: whitesmoke;
+
     --surface: white;
     --border: lightgray;
     --accent: lavender;
@@ -22,48 +25,269 @@ select {
     font: inherit;
 }
 
-button {
+/* General button styling */
+
+button,
+.toolbar a {
     cursor: pointer;
+    transition: background-color 0.2s,
+                transform 0.1s,
+                box-shadow 0.2s;
 }
+
+/* Button clicking effect */
+
+button:active,
+.toolbar a:active {
+    transform: scale(0.95);
+}
+
+/* Keyboard focus */
 
 button:focus-visible,
 input:focus-visible,
 select:focus-visible,
+a:focus-visible,
 summary:focus-visible {
     outline: 2px solid var(--accent-dark);
     outline-offset: 2px;
 }
 
+
+/* Navigation bar */
+
 .toolbar {
     display: flex;
+    align-items: center;
     gap: 6px;
     background-color: #d7d7d7;
     padding: 10px;
 }
 
+
+/* Add, Edit and Delete buttons */
+
 .toolbar button,
 .toolbar a {
     background-color: #e5d9ee;
-    border: none;
+    border: 1px solid #c8b6d5;
     border-radius: 8px;
     padding: 10px 20px;
     color: #333;
     text-decoration: none;
+    text-align: center;
 }
-.main-container{
-    display:flex;
+
+.toolbar button:hover,
+.toolbar a:hover {
+    background-color: #cbb5df;
+    box-shadow: 0 2px 4px #00000020;
+}
+
+
+/* Search bar */
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+    background-color: #eee8ef;
+    border: 1px solid #c8b6d5;
+    border-radius: 20px;
+    padding: 10px 15px;
+}
+
+
+/* Main page layout */
+
+.main-container {
+    display: flex;
     height: 90vh;
 }
-.sidebar{
-    width:50%;
+
+
+/* Left sidebar */
+
+.sidebar {
+    width: 50%;
+    min-width: 0;
     background-color: #d7d7d7;
     border-right: 2px solid white;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
 }
 
-.map{
+
+/* Right map section */
+
+.map {
     flex: 1;
+    min-width: 0;
     background-color: #d7d7d7;
+    position: relative;
 }
 
 
+/* Sidebar controls */
 
+.sidebar-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 2px solid white;
+}
+
+
+/* Back arrow button */
+
+.back-arrow {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 28px;
+    color: #444;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-right: auto;
+}
+
+.back-arrow:hover {
+    background-color: #c5c5c5;
+    color: darkslateblue;
+}
+
+.back-arrow:active {
+    background-color: #b5b5b5;
+}
+
+
+/* Sort and Filter buttons */
+
+.sort-btn,
+.filter-btn {
+    background-color: #dfcce8;
+    border: 1px solid #c8b6d5;
+    border-radius: 5px;
+    padding: 8px 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.sort-btn:hover,
+.filter-btn:hover {
+    background-color: #cbb5df;
+    box-shadow: 0 2px 4px #00000020;
+}
+
+.sort-btn:active,
+.filter-btn:active {
+    background-color: #bba1d2;
+}
+
+
+/* Individual gym cards */
+
+.gym-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 2px solid white;
+}
+
+
+/* Gym name */
+
+.gym-info h3 {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+
+/* Gym address */
+
+.gym-info p {
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+
+/* Rating section */
+
+.gym-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* Rating stars */
+
+.stars {
+    font-size: 22px;
+    color: #444;
+    white-space: nowrap;
+}
+
+
+/* Add Rating button */
+
+.rating-btn {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 3px;
+    padding: 5px 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.rating-btn:hover {
+    background-color: #e5d9ee;
+    border-color: #c8b6d5;
+}
+
+.rating-btn:active {
+    background-color: #cbb5df;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .toolbar input {
+        flex-basis: 100%;
+    }
+
+    .sidebar-controls {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .gym-card {
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .stars {
+        font-size: 18px;
+    }
+
+    .sort-btn,
+    .filter-btn {
+        padding: 5px 8px;
+    }
+
+    .rating-btn {
+        padding: 5px 10px;
+    }
+}
