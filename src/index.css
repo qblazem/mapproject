@@ -1,20 +1,472 @@
-:root {
+/* General website styling */
 
+:root {
+    font-family: Arial, Helvetica, sans-serif;
+    color: darkslategray;
+    background: whitesmoke;
+
+    --surface: white;
+    --border: lightgray;
+    --accent: lavender;
+    --accent-dark: darkslateblue;
+}
+
+* {
+    box-sizing: border-box;
 }
 
 body {
-
+    margin: 0;
 }
 
-html {
-
+button,
+input,
+select {
+    font: inherit;
 }
 
-.container {
+/* General button styling */
 
+button,
+.toolbar a {
+    cursor: pointer;
+    transition: background-color 0.2s,
+                transform 0.1s,
+                box-shadow 0.2s;
 }
 
-.wrapper {
+/* Button clicking effect */
 
+button:active,
+.toolbar a:active {
+    transform: scale(0.95);
 }
 
+/* Keyboard focus */
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 2px;
+}
+
+
+/* Navigation bar */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #d7d7d7;
+    padding: 10px;
+}
+
+
+/* Add, Edit and Delete buttons */
+
+.toolbar button,
+.toolbar a {
+    background-color: #e5d9ee;
+    border: 1px solid #c8b6d5;
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: #333;
+    text-decoration: none;
+    text-align: center;
+}
+
+.toolbar button:hover,
+.toolbar a:hover {
+    background-color: #cbb5df;
+    box-shadow: 0 2px 4px #00000020;
+}
+
+
+/* Search bar */
+
+.toolbar input {
+    flex: 1;
+    min-width: 0;
+    background-color: #eee8ef;
+    border: 1px solid #c8b6d5;
+    border-radius: 20px;
+    padding: 10px 15px;
+}
+
+
+/* Main page layout */
+
+.main-container {
+    display: flex;
+    height: 90vh;
+}
+
+
+/* Left sidebar */
+
+.sidebar {
+    width: 50%;
+    min-width: 0;
+    background-color: #d7d7d7;
+    border-right: 2px solid white;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow-y: auto;
+}
+
+
+/* Right map section */
+
+.map {
+    flex: 1;
+    min-width: 0;
+    background-color: #d7d7d7;
+    position: relative;
+}
+
+
+/* Sidebar controls */
+
+.sidebar-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    border-bottom: 2px solid white;
+}
+
+
+/* Back arrow button */
+
+.back-arrow {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    font-size: 28px;
+    color: #444;
+    padding: 5px 10px;
+    cursor: pointer;
+    margin-right: auto;
+}
+
+.back-arrow:hover {
+    background-color: #c5c5c5;
+    color: darkslateblue;
+}
+
+.back-arrow:active {
+    background-color: #b5b5b5;
+}
+
+
+/* Sort and Filter buttons */
+
+.sort-btn,
+.filter-btn {
+    background-color: #dfcce8;
+    border: 1px solid #c8b6d5;
+    border-radius: 5px;
+    padding: 8px 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.sort-btn:hover,
+.filter-btn:hover {
+    background-color: #cbb5df;
+    box-shadow: 0 2px 4px #00000020;
+}
+
+.sort-btn:active,
+.filter-btn:active {
+    background-color: #bba1d2;
+}
+
+
+/* Individual gym cards */
+
+.gym-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 2px solid white;
+}
+
+
+/* Gym name */
+
+.gym-info h3 {
+    font-size: 15px;
+    font-weight: normal;
+    margin: 0;
+}
+
+
+/* Gym address */
+
+.gym-info p {
+    font-size: 10px;
+    margin-top: 8px;
+}
+
+
+/* Rating section */
+
+.gym-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+
+/* Rating stars */
+
+.stars {
+    font-size: 22px;
+    color: #444;
+    white-space: nowrap;
+}
+
+
+/* Add Rating button */
+
+.rating-btn {
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 3px;
+    padding: 5px 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.rating-btn:hover {
+    background-color: #e5d9ee;
+    border-color: #c8b6d5;
+}
+
+.rating-btn:active {
+    background-color: #cbb5df;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .toolbar {
+        flex-wrap: wrap;
+    }
+
+    .toolbar input {
+        flex-basis: 100%;
+    }
+
+    .sidebar-controls {
+        gap: 5px;
+        flex-wrap: wrap;
+    }
+
+    .gym-card {
+        padding: 10px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .stars {
+        font-size: 18px;
+    }
+
+    .sort-btn,
+    .filter-btn {
+        padding: 5px 8px;
+    }
+
+    .rating-btn {
+        padding: 5px 10px;
+    }
+}
+
+/* =================================
+   ADD AND EDIT PAGES
+   ================================= */
+
+/* Page background */
+
+.form-page {
+    background-color: #d7d7d7;
+    min-height: 100vh;
+}
+
+
+/* Page header */
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 20px;
+    border-bottom: 2px solid white;
+}
+
+.form-header h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin: 0;
+}
+
+.form-header .back-arrow {
+    margin-right: 0;
+    text-decoration: none;
+}
+
+
+/* Form container */
+
+.form-container {
+    max-width: 600px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+
+/* Gym form layout */
+
+.gym-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+/* Form labels */
+
+.gym-form label {
+    font-size: 16px;
+    color: #333;
+}
+
+
+/* Input fields */
+
+.gym-form input,
+.gym-form textarea {
+    width: 100%;
+    background-color: white;
+    border: 1px solid #bcbcbc;
+    border-radius: 6px;
+    padding: 12px;
+    font: inherit;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+
+/* Amenities text area */
+
+.gym-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+
+/* Input focus effect */
+
+.gym-form input:focus,
+.gym-form textarea:focus {
+    outline: 2px solid darkslateblue;
+}
+
+
+/* Rating stars */
+
+.gym-form .stars {
+    display: flex;
+    gap: 5px;
+}
+
+.gym-form .star {
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: black;
+    padding: 0;
+    cursor: pointer;
+}
+
+.gym-form .star:hover {
+    transform: scale(1.2);
+}
+
+
+/* Form buttons container */
+
+.form-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+
+/* Save and Add Gym buttons */
+
+.save-btn {
+    flex: 1;
+    background-color: #dfcce8;
+    border: 1px solid #c8b6d5;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: #333;
+    cursor: pointer;
+}
+
+.save-btn:hover {
+    background-color: #cbb5df;
+}
+
+.save-btn:active {
+    background-color: #bba1d2;
+}
+
+
+/* Cancel button */
+
+.cancel-btn {
+    flex: 1;
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 6px;
+    padding: 12px 20px;
+    color: #333;
+    text-decoration: none;
+    text-align: center;
+    transition: background-color 0.2s;
+}
+
+.cancel-btn:hover {
+    background-color: #eee8ef;
+}
+
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    .form-container {
+        margin: 10px auto;
+        padding: 15px;
+    }
+
+    .form-buttons {
+        gap: 10px;
+    }
+
+    .gym-form .star {
+        font-size: 28px;
+    }
+}
