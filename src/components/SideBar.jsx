@@ -12,6 +12,7 @@ export default function Sidebar({ onOpen }) {
         <aside className="gym-sidebar">
             <div className="sidebar-heading"><h2>Saved gyms</h2><span>{gyms.length}</span></div>
             <div className="sidebar-actions">
+
                 <select aria-label="Sort gyms" defaultValue="recent">
                     <option value="recent">Recent</option>
                     <option value="name">Name</option>
@@ -19,6 +20,7 @@ export default function Sidebar({ onOpen }) {
                 </select>
                 <button onClick={() => onOpen('filter')}>Filter ▾</button>
             </div>
+
             <div className="gym-list">
                 {gyms.map(gym => (
                     <article className="gym-item" key={gym.name}>
