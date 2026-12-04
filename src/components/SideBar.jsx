@@ -11,8 +11,12 @@ export default function Sidebar({ onOpen }) {
     return (
         <aside className="gym-sidebar">
             <div className="sidebar-heading"><h2>Saved gyms</h2><span>{gyms.length}</span></div>
+            <div className="sidebar-search">
+                <input type="search" aria-label="Search locations" placeholder="Search gyms..." />
+                <button type="button" aria-label="Search">⌕</button>
+            </div>
             <div className="sidebar-actions">
-
+                <button onClick={() => onOpen('add')}>Add</button>
                 <select aria-label="Sort gyms" defaultValue="recent">
                     <option value="recent">Recent</option>
                     <option value="name">Name</option>

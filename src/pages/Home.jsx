@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import Toolbar from '../components/Toolbar.jsx';
 import Sidebar from '../components/Sidebar.jsx';
 import MapView from '../components/MapView.jsx';
 import GymDialog from '../components/GymDialog.jsx';
@@ -11,7 +10,6 @@ export default function Home() {
 
     return (
         <main className="home-page">
-            <Toolbar onOpen={setDialog} />
             <div className="home-content">
                 {sidebarOpen && <Sidebar onOpen={setDialog} />}
                 <button className="sidebar-toggle" type="button"
