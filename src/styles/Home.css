@@ -31,3 +31,16 @@
 .sidebar-toggle:hover {
     background: var(--accent);
 }
+
+.home-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    border-bottom: 1px solid lightgray;
+    background: white;
+}
+
+.home-header h2 {
+    margin: 0;
+}
