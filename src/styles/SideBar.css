@@ -1,8 +1,4 @@
 .gym-sidebar {
-    flex: 0 0 230px;
-    width: 230px;
-    max-width: 46vw;
-    min-width: 0;
     background: var(--surface);
     display: flex;
     flex-direction: column;
@@ -13,6 +9,14 @@
     justify-content: space-between;
     align-items: center;
     padding: 16px 12px 10px;
+}
+
+.sidebar-search {
+    display: flex;
+    align-items: center;
+    border-radius: 5px;
+    padding: 6px 8px;
+    max-width: 540px;
 }
 
 .sidebar-heading h2 {
