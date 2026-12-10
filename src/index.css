@@ -470,3 +470,26 @@ summary:focus-visible {
         font-size: 28px;
     }
 }
+/* Shared button styling */
+button {
+    background: white;
+    color: var(--accent-dark);
+    border: 1px solid lightgray;
+    border-radius: 8px;
+    padding: 8px 13px;
+    font-weight: 500;
+}
+
+button:not(:disabled):hover {
+    filter: brightness(0.97);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button, .toolbar a { transition: none; }
+    button:active, .toolbar a:active { transform: none; }
+}

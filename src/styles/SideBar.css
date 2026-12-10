@@ -2,83 +2,245 @@
     background: var(--surface);
     display: flex;
     flex-direction: column;
+    flex: 0 0 clamp(290px, 34%, 440px);
+    min-width: 0;
 }
 
 .sidebar-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 16px 12px 10px;
+    padding: 18px 18px 12px;
+}
+
+.sidebar-heading h2 {
+    font-size: 18px;
+    margin: 0;
+}
+
+.sidebar-heading span {
+    color: dimgray;
+    font-size: 13px;
 }
 
 .sidebar-search {
     display: flex;
     align-items: center;
-    border-radius: 5px;
-    padding: 6px 8px;
-    max-width: 540px;
+    gap: 6px;
+    margin: 0 16px 14px;
+    padding: 5px;
+    border: 1px solid lightgray;
+    border-radius: 24px;
+    background: white;
+    transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-.sidebar-heading h2 {
-    font-size: 16px;
-    margin: 0;
+.sidebar-search:focus-within {
+    border-color: slateblue;
+    box-shadow: 0 0 0 2px lavender;
 }
 
-.sidebar-heading span {
-    color: #77717d;
-    font-size: 12px;
+.sidebar-search input {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 8px 10px;
+    color: darkslategray;
+}
+
+.sidebar-search input:focus,
+.sidebar-search input:focus-visible {
+    outline: none;
+}
+
+.sidebar-search button {
+    background: darkslateblue;
+    color: white;
+    border-color: darkslateblue;
+    border-radius: 20px;
+    font-size: 13px;
+    padding: 8px 14px;
 }
 
 .sidebar-actions {
     display: flex;
-    gap: 6px;
-    padding: 0 12px 12px;
+    gap: 8px;
+    padding: 0 16px 14px;
     border-bottom: 1px solid var(--border);
 }
 
 .sidebar-actions select,
-.sidebar-actions button {
+.sidebar-actions button,
+.rating-filter {
     min-width: 0;
     flex: 1;
-    background: var(--accent);
-    border: 0;
-    border-radius: 4px;
-    padding: 7px 4px;
-    font-size: 12px;
+    background: lavender;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 6px;
+    font-size: 13px;
     color: var(--accent-dark);
+    cursor: pointer;
+}
+
+.sidebar-actions button:hover {
+    background: thistle;
+}
+
+.rating-filter {
+    flex: none;
+    margin: 10px 16px;
 }
 
 .gym-list {
     overflow-y: auto;
+    min-height: 0;
 }
 
-.gym-item {
-    padding: 14px 12px;
+.list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 14px 18px 10px;
+    background: whitesmoke;
     border-bottom: 1px solid var(--border);
 }
 
-.gym-item h3 {
+.list-heading h3 {
     font-size: 14px;
-    margin: 0 0 4px;
+    margin: 0;
+}
+
+.list-heading p {
+    font-size: 12px;
+    color: dimgray;
+    margin: 5px 0 0;
+    overflow-wrap: anywhere;
+}
+
+.list-heading button {
+    font-size: 12px;
+}
+
+.gym-item {
+    padding: 16px 18px;
+    border-bottom: 1px solid gainsboro;
+    overflow-wrap: anywhere;
+    transition: background-color 0.2s;
+}
+
+.gym-item:hover {
+    background: ghostwhite;
+}
+
+.gym-item h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+    line-height: 1.35;
 }
 
 .gym-item p {
-    margin: 0 0 8px;
-    font-size: 12px;
-    color: gray;
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: dimgray;
+    line-height: 1.5;
+}
+
+.search-result .result-title {
+    display: inline;
+    text-align: left;
+    padding: 0;
+    border: 0;
+    border-radius: 2px;
+    background: transparent;
+    color: darkslateblue;
+    font-size: 18px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.result-title:hover {
+    text-decoration: underline;
+}
+
+.result-title:active {
+    transform: none;
 }
 
 .gym-rating {
-    font-size: 17px;
+    font-size: 18px;
     letter-spacing: 1px;
     color: darkslateblue;
 }
 
-.gym-item button {
-    background: whitesmoke;
-    border: 1px solid var(--border);
-    border-radius: 3px;
-    font-size: 11px;
-    padding: 4px 8px;
-    margin-top: 6px;
+.gym-item-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.gym-item-actions button {
+    font-size: 12px;
+    padding: 7px 11px;
+}
+
+.gym-item-actions button:hover {
+    background: lavender;
+    border-color: slateblue;
+}
+
+.gym-item-actions .primary-button {
+    background: darkslateblue;
+    border-color: darkslateblue;
+    color: white;
+}
+
+.gym-item-actions .primary-button:hover {
+    background: slateblue;
+}
+
+.gym-item-actions .danger-button {
+    color: firebrick;
+}
+
+.gym-item-actions .danger-button:hover {
+    background: mistyrose;
+    border-color: lightcoral;
+}
+
+.list-message {
+    font-size: 13px;
+    color: dimgray;
+    padding: 0 18px 12px;
+}
+
+@media (max-width: 600px) {
+    .gym-sidebar {
+        flex-basis: 62%;
+    }
+
+    .gym-item, .list-heading {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .sidebar-search {
+        margin-left: 8px;
+        margin-right: 8px;
+    }
+
+    .sidebar-actions {
+        padding-left: 8px;
+        padding-right: 8px;
+        gap: 4px;
+    }
+
+    .sidebar-search button {
+        padding: 7px 8px;
+    }
 }

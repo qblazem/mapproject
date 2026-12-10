@@ -44,3 +44,14 @@
 .home-header h2 {
     margin: 0;
 }
+.home-header button:hover {
+    background: lavender;
+}
+
+.sidebar-toggle:active {
+    transform: none;
+}
+
+.sidebar-toggle {
+    border-radius: 0;
+}

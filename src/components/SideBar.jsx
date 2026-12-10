@@ -5,6 +5,7 @@ export default function Sidebar({
     gyms,
     results,
     searching,
+    searchQuery,
     onSearch,
     onClearSearch,
     onSelect,
@@ -53,8 +54,8 @@ export default function Sidebar({
                     onChange={event => setQuery(event.target.value)}
                 />
 
-                <button type="submit" aria-label="Search">
-                    ⌕
+                <button type="submit" aria-label="Search" disabled={searching}>
+                    Search
                 </button>
             </form>
 
@@ -80,6 +81,8 @@ export default function Sidebar({
 
             {showFilter && (
                 <select
+                    className="rating-filter"
+                    aria-label="Minimum rating"
                     value={minRating}
                     onChange={event => setMinRating(Number(event.target.value))}
                 >
@@ -91,61 +94,54 @@ export default function Sidebar({
             )}
 
             <div className="gym-list">
-                {searching && <p>Searching...</p>}
-
-                {results.length > 0 && (
-                    <>
-                        <h3>Search results</h3>
-
-                        <button onClick={onClearSearch}>
-                            Clear results
-                        </button>
-
+                {searchQuery && (
+                    <section className="search-results" aria-label="Search results">
+                        <div className="list-heading">
+                            <div>
+                                <h3>Search results</h3>
+                                <p aria-live="polite">{searching ? 'Searching...' : `${results.length} results for “${searchQuery}”`}</p>
+                            </div>
+                            <button disabled={searching} onClick={() => {
+                                setQuery('');
+                                onClearSearch();
+                            }}>Clear</button>
+                        </div>
+                        {!searching && results.length === 0 && (
+                            <p className="list-message">No gyms found. Try a different search.</p>
+                        )}
                         {results.map(place => (
-                            <article className="gym-item" key={place.id}>
-                                <h3>{place.displayName}</h3>
+                            <article className="gym-item search-result" key={place.id}>
+                                <h3><button className="result-title" onClick={() => onSelect(place)}>
+                                    {place.displayName}
+                                </button></h3>
                                 <p>{place.formattedAddress}</p>
-
-                                <button onClick={() => onSelect(place)}>
-                                    View on map
-                                </button>
-
-                                <button onClick={() => onOpen('add', place)}>
-                                    Save gym
-                                </button>
+                                <div className="gym-item-actions">
+                                    <button onClick={() => onSelect(place)}>View on map</button>
+                                    <button className="primary-button" onClick={() => onOpen('add', place)}>Save gym</button>
+                                </div>
                             </article>
                         ))}
-                    </>
+                    </section>
                 )}
 
-                <h3>My gyms</h3>
-
+                <div className="list-heading"><h3>My gyms</h3></div>
                 {sortedGyms.map(gym => (
                     <article className="gym-item" key={gym.id}>
                         <h3>{gym.name}</h3>
                         <p>{gym.address}</p>
-
-                        <div className="gym-rating">
+                        <div className="gym-rating" aria-label={gym.rating ? `${gym.rating} out of 5 stars` : 'Not rated'}>
                             {'★'.repeat(gym.rating || 0)}
                             {'☆'.repeat(5 - (gym.rating || 0))}
                         </div>
-
-                        <button onClick={() => onSelect(gym)}>
-                            View on map
-                        </button>
-
-                        <button onClick={() => onOpen('edit', gym)}>
-                            Edit
-                        </button>
-
-                        <button onClick={() => onOpen('delete', gym)}>
-                            Delete
-                        </button>
+                        <div className="gym-item-actions">
+                            <button onClick={() => onSelect(gym)}>View on map</button>
+                            <button onClick={() => onOpen('edit', gym)}>Edit</button>
+                            <button className="danger-button" onClick={() => onOpen('delete', gym)}>Delete</button>
+                        </div>
                     </article>
                 ))}
-
-                {gyms.length === 0 && (
-                    <p>No saved gyms.</p>
+                {sortedGyms.length === 0 && (
+                    <p className="list-message">{gyms.length ? 'No gyms match this filter.' : 'No saved gyms.'}</p>
                 )}
             </div>
         </aside>
