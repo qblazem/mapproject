@@ -19,6 +19,7 @@ export default function Home() {
     const [results, setResults] = useState([]);
     const [selectedGym, setSelectedGym] = useState(null);
     const [searching, setSearching] = useState(false);
+    const [searchQuery, setSearchQuery] = useState('');
     const [error, setError] = useState('');
 
     async function loadGyms() {
@@ -56,9 +57,8 @@ export default function Home() {
     async function handleSearch(query) {
         setError('');
         setSearching(true);
-        const places = await searchLocation(query);
-        console.log('Search results:', places);
-        setResults(places || []);
+        setSearchQuery(query);
+        setResults([]);
 
         try {
             const places = await searchLocation(query);
@@ -66,6 +66,7 @@ export default function Home() {
             setSelectedGym(null);
         } catch (error) {
             setError(error.message);
+            setSearchQuery('');
         } finally {
             setSearching(false);
         }
@@ -112,8 +113,13 @@ export default function Home() {
                         gyms={gyms}
                         results={results}
                         searching={searching}
+                        searchQuery={searchQuery}
                         onSearch={handleSearch}
-                        onClearSearch={() => setResults([])}
+                        onClearSearch={() => {
+                            setResults([]);
+                            setSearchQuery('');
+                            setSelectedGym(null);
+                        }}
                         onSelect={setSelectedGym}
                         onOpen={openDialog}
                     />

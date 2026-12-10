@@ -1,11 +1,10 @@
 import React, { useState } from 'react';
-import { signIn, signUp } from '../services/auth.js';
+import { signIn } from '../services/auth.js';
 import '../styles/Login.css';
 
-export default function Login() {
+export default function Login({ onRegister }) {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [register, setRegister] = useState(false);
     const [message, setMessage] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -15,15 +14,7 @@ export default function Login() {
         setLoading(true);
 
         try {
-            if (register) {
-                const data = await signUp(email, password);
-
-                if (!data.session) {
-                    setMessage('Check your email to confirm your account.');
-                }
-            } else {
-                await signIn(email, password);
-            }
+            await signIn(email.trim(), password);
         } catch (error) {
             setMessage(error.message);
         } finally {
@@ -35,12 +26,13 @@ export default function Login() {
         <main className="login-page">
             <form className="login-form" onSubmit={handleSubmit}>
                 <h1>Gym Map</h1>
-                <h2>{register ? 'Create Account' : 'Sign In'}</h2>
+                <h2>Sign In</h2>
 
                 <label htmlFor="email">Email</label>
                 <input
                     id="email"
                     type="email"
+                    autoComplete="email"
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     required
@@ -50,29 +42,25 @@ export default function Login() {
                 <input
                     id="password"
                     type="password"
+                    autoComplete="current-password"
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     required
                     minLength={6}
                 />
 
-                {message && <p>{message}</p>}
+                {message && <p role="alert">{message}</p>}
 
                 <button type="submit" disabled={loading}>
-                    {loading ? 'Please wait...' :
-                        register ? 'Register' : 'Login'}
+                    {loading ? 'Please wait...' : 'Login'}
                 </button>
 
                 <button
                     type="button"
-                    onClick={() => {
-                        setRegister(!register);
-                        setMessage('');
-                    }}
+                    onClick={onRegister}
+                    disabled={loading}
                 >
-                    {register
-                        ? 'Already have an account?'
-                        : 'Create an account'}
+                    Create an account
                 </button>
             </form>
         </main>
